@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeautyFlow AI</title>
+<style>
+:root {
+  --bg:#f7f5f2; --card:#fff; --ink:#292722;
+  --muted:#858078; --accent:#8065a8; --soft:#eee8f5;
+  --green:#477b63; --line:#ebe7e1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Arial,sans-serif}
+header{background:#302a38;color:white;padding:22px 18px}
+.top{max-width:1000px;margin:auto;display:flex;
+justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.7px}
+.brand span{color:#d7c4ee}
+.tag{font-size:11px;color:#e4d9ee}
+main{max-width:1000px;margin:25px auto;padding:0 16px}
+h1{font-size:25px;margin:0 0 7px}
+.sub{color:var(--muted);font-size:14px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;margin:22px 0}
+.stat,.panel{background:var(--card);border:1px solid var(--line);
+border-radius:15px;padding:17px}
+.stat small{color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:27px;margin-top:8px}
+.section{display:flex;justify-content:space-between;
+align-items:center;gap:10px;margin:24px 0 12px}
+h2{font-size:17px;margin:0}
+button{border:0;border-radius:9px;padding:11px 14px;
+font-weight:700;cursor:pointer;font-size:13px}
+.primary{background:var(--accent);color:white}
+.secondary{background:var(--soft);color:#594574}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{background:#fff;color:#625d56;border:1px solid var(--line)}
+.filters button.active{background:var(--soft);color:#594574;
+border-color:#cbb9df}
+.request{background:white;border:1px solid var(--line);
+border-radius:13px;padding:15px;margin-bottom:10px}
+.request-head{display:flex;justify-content:space-between;
+gap:10px;align-items:center}
+.name{font-weight:700}
+.meta{font-size:12px;color:var(--muted);margin-top:5px}
+.pill{font-size:11px;padding:6px 9px;border-radius:20px;
+background:#f1eee9;white-space:nowrap}
+.pending{background:#fff0d9;color:#92631d}
+.done{background:#e5f2e9;color:#39724e}
+.request p{font-size:13px;line-height:1.5;color:#625d56}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{padding:9px 11px}
+.reply{background:#f5f1f8;border-radius:10px;padding:12px;
+font-size:13px;line-height:1.5;margin:12px 0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);
+border-radius:9px;background:white;font:14px Arial;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+.field{margin-bottom:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;
+padding:28px 15px}
+.notice{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:560px){
+.stats{gap:7px}.stat{padding:12px 9px}
+.stat strong{font-size:22px}.stat small{font-size:10px}
+.formgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">BeautyFlow <span>AI</span></div>
+    <div class="tag">ORGANIZAÇÃO INTELIGENTE</div>
+  </div>
+</header>
+
+<main>
+  <h1>Seu espaço de atendimento</h1>
+  <div class="sub">Organize solicitações, acompanhe retornos e simplifique sua rotina.</div>
+
+  <div class="stats">
+    <div class="stat"><small>Solicitações</small><strong id="total">3</strong></div>
+    <div class="stat"><small>Pendentes</small><strong id="pending">2</strong></div>
+    <div class="stat"><small>Concluídas</small><strong id="completed">1</strong></div>
+  </div>
+
+  <div class="section">
+    <h2>Atendimentos</h2>
+    <button class="primary" onclick="document.getElementById('newform').scrollIntoView({behavior:'smooth'})">+ Novo</button>
+  </div>
+
+  <div class="filters">
+    <button class="active" onclick="filterList('all',this)">Todos</button>
+    <button onclick="filterList('pending',this)">Pendentes</button>
+    <button onclick="filterList('done',this)">Concluídos</button>
+  </div>
+  <div id="requests"></div>
+
+  <div class="section"><h2>Adicionar solicitação</h2></div>
+  <div class="panel" id="newform">
+    <div class="field">
+      <label>Nome da cliente</label>
+      <input id="client" placeholder="Ex.: Ana">
+    </div>
+    <div class="formgrid">
+      <div class="field">
+        <label>Serviço</label>
+        <select id="service">
+          <option>Limpeza de pele</option>
+          <option>Drenagem linfática</option>
+          <option>Peeling</option>
+          <option>Outro atendimento</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tipo de solicitação</label>
+        <select id="kind">
+          <option>Agendamento</option>
+          <option>Dúvida</option>
+          <option>Retorno</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Observação</label>
+      <textarea id="note" placeholder="Descreva brevemente a solicitação..."></textarea>
+    </div>
+    <button class="primary" onclick="addRequest()">Adicionar atendimento</button>
+    <div class="notice">Use apenas dados fictícios nesta demonstração. Não insira informações pessoais ou de saúde de clientes reais.</div>
+  </div>
+
+  <div class="section"><h2>Assistente de organização</h2></div>
+  <div class="panel">
+    <strong>Como funciona?</strong>
+    <p class="sub">O protótipo identifica o tipo de solicitação e apresenta uma sugestão de próxima ação e uma resposta inicial para ajudar na organização do atendimento.</p>
+    <div class="reply" id="insight">Próxima ação sugerida: acompanhar as solicitações pendentes e confirmar os retornos.</div>
+    <div class="notice">Demonstração de automação baseada em regras predefinidas. Não é uma conexão com um modelo de IA externo.</div>
+  </div>
+</main>
+
+<footer>BeautyFlow AI · Protótipo Hack Brasil 2026 · Dados fictícios</footer>
+
+<script>
+let items = [
+ {id:1,name:"Mariana",service:"Limpeza de pele",kind:"Agendamento",note:"Gostaria de consultar horários disponíveis.",done:false},
+ {id:2,name:"Camila",service:"Drenagem linfática",kind:"Retorno",note:"Perguntou sobre disponibilidade para retorno.",done:false},
+ {id:3,name:"Juliana",service:"Peeling",kind:"Dúvida",note:"Solicitou informações sobre o serviço.",done:true}
+];
+let currentFilter="all";
+
+function render(){
+ const pending=items.filter(x=>!x.done).length;
+ document.getElementById("total").textContent=items.length;
+ document.getElementById("pending").textContent=pending;
+ document.getElementById("completed").textContent=items.length-pending;
+ const list=document.getElementById("requests");
+ list.innerHTML="";
+ items.filter(x=>currentFilter==="all"||(currentFilter==="done"?x.done:!x.done))
+ .forEach(x=>{
+  const el=document.createElement("div");
+  el.className="request";
+  el.innerHTML=`
+   <div class="request-head">
+    <div><div class="name"></div><div class="meta"></div></div>
+    <span class="pill ${x.done?"done":"pending"}">${x.done?"Concluído":"Pendente"}</span>
+   </div>
+   <p class="description"></p>
+   <div class="actions">
+    <button class="secondary replybtn">Ver sugestão</button>
+    <button class="secondary statusbtn">${x.done?"Reabrir":"Concluir"}</button>
+   </div>
+   <div class="reply suggestion" hidden></div>`;
+  el.querySelector(".name").textContent=x.name;
+  el.querySelector(".meta").textContent=x.service+" · "+x.kind;
+  el.querySelector(".description").textContent=x.note||"Sem observações.";
+  el.querySelector(".replybtn").onclick=()=>{
+   const box=el.querySelector(".suggestion");
+   box.hidden=!box.hidden;
+   box.textContent=suggest(x);
+  };
+  el.querySelector(".statusbtn").onclick=()=>{
+   x.done=!x.done;render();
+  };
+  list.appendChild(el);
+ });
+ document.getElementById("insight").textContent=
+ pending?pending+" solicitação(ões) aguardando acompanhamento. Priorize os retornos e confirme as próximas ações.":"Todas as solicitações estão concluídas. Sua lista está em dia!";
+}
+function suggest(x){
+ if(x.kind==="Agendamento") return "Sugestão de resposta: Olá, "+x.name+"! Obrigada pelo contato. Vamos verificar os horários disponíveis para "+x.service+" e retornaremos com as opções.";
+ if(x.kind==="Retorno") return "Sugestão de resposta: Olá, "+x.name+"! Estamos organizando os retornos e vamos verificar a disponibilidade para você.";
+ return "Sugestão de resposta: Olá, "+x.name+"! Obrigada pelo interesse. Podemos compartilhar informações gerais sobre "+x.service+" e esclarecer suas dúvidas.";
+}
+function filterList(f,btn){
+ currentFilter=f;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");render();
+}
+function addRequest(){
+ const name=document.getElementById("client").value.trim();
+ if(!name){alert("Digite o nome fictício da cliente.");return;}
+ items.unshift({
+  id:Date.now(),name,
+  service:document.getElementById("service").value,
+  kind:document.getElementById("kind").value,
+  note:document.getElementById("note").value.trim(),
+  done:false
+ });
+ document.getElementById("client").value="";
+ document.getElementById("note").value="";
+ currentFilter="all";
+ document.querySelectorAll(".filters button").forEach((b,i)=>b.classList.toggle("active",i===0));
+ render();
+ document.getElementById("requests").scrollIntoView({behavior:"smooth"});
+}
+render();
+</script>
+</body>
+</html>
